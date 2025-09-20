@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - SmartFit+ | Productos Fitness Inteligentes</title>
+    <meta name="description" content="Explora nuestro catálogo completo de productos fitness inteligentes. Encuentra el equipo perfecto para tu rutina de ejercicio.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#ffffff',
+                        foreground: '#374151',
+                        card: '#fefce8',
+                        'card-foreground': '#374151',
+                        primary: '#d97706',
+                        'primary-foreground': '#ffffff',
+                        secondary: '#1f2937',
+                        'secondary-foreground': '#ffffff',
+                        muted: '#fefce8',
+                        'muted-foreground': '#374151',
+                        accent: '#d97706',
+                        'accent-foreground': '#ffffff',
+                        border: '#e5e7eb',
+                        ring: 'rgba(217, 119, 6, 0.5)'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <style>
+        .animate-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+        
+        .hover\:scale-105:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-background text-foreground font-sans">
+    <!-- Navigation Header -->
+    <header>
+        <nav class="bg-card border-b border-border sticky top-0 z-50" role="navigation" aria-label="Navegación principal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center">
+                        <a href="index.html" class="text-2xl font-bold text-primary hover:text-primary/80 transition-colors" aria-label="SmartFit+ - Ir al inicio">
+                            SmartFit+
+                        </a>
+                    </div>
+                    
+                    <ul class="hidden md:flex space-x-8" role="list">
+                        <li><a href="index.html" class="text-muted-foreground hover:text-primary transition-colors font-medium">Inicio</a></li>
+                        <li><a href="catalog.html" class="text-foreground hover:text-primary transition-colors font-medium" aria-current="page">Catálogo</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors font-medium">Ofertas</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors font-medium">Contacto</a></li>
+                    </ul>
+                    
+                    <button class="md:hidden p-2 rounded-md text-foreground hover:bg-muted transition-colors" aria-label="Abrir menú móvil" onclick="toggleMobileMenu()">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+                
+                <div id="mobile-menu" class="md:hidden hidden border-t border-border">
+                    <ul class="px-2 pt-2 pb-3 space-y-1" role="list">
+                        <li><a href="index.html" class="block px-3 py-2 text-muted-foreground hover:text-primary transition-colors">Inicio</a></li>
+                        <li><a href="catalog.html" class="block px-3 py-2 text-foreground font-medium" aria-current="page">Catálogo</a></li>
+                        <li><a href="#" class="block px-3 py-2 text-muted-foreground hover:text-primary transition-colors">Ofertas</a></li>
+                        <li><a href="#" class="block px-3 py-2 text-muted-foreground hover:text-primary transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Page Header -->
+        <header class="mb-8">
+            <h1 class="text-4xl font-bold text-foreground mb-4">Catálogo de Productos</h1>
+            <p class="text-lg text-muted-foreground">Descubre nuestra selección completa de productos fitness inteligentes</p>
+        </header>
+
+        <!-- Filters and Search -->
+        <section class="mb-8 bg-card p-6 rounded-lg border border-border" aria-labelledby="filters-heading">
+            <h2 id="filters-heading" class="sr-only">Filtros y búsqueda</h2>
+            
+            <div class="grid md:grid-cols-4 gap-4">
+                <!-- Search Input -->
+                <div class="md:col-span-2">
+                    <label for="search-input" class="block text-sm font-medium text-card-foreground mb-2">Buscar productos</label>
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="search-input"
+                            placeholder="Buscar por nombre o descripción..."
+                            class="w-full pl-10 pr-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
+                            oninput="handleSearch(this.value)"
+                        >
+                        <i data-lucide="search" class="absolute left-3 top-2.5 h-5 w-5 text-muted-foreground"></i>
+                    </div>
+                </div>
+                
+                <!-- Category Filter -->
+                <div>
+                    <label for="category-filter" class="block text-sm font-medium text-card-foreground mb-2">Categoría</label>
+                    <select 
+                        id="category-filter"
+                        class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
+                        onchange="handleCategoryFilter(this.value)"
+                    >
+                        <option value="">Todas las categorías</option>
+                        <!-- Las opciones se cargarán dinámicamente -->
+                    </select>
+                </div>
+                
+                <!-- Sort Options -->
+                <div>
+                    <label for="sort-select" class="block text-sm font-medium text-card-foreground mb-2">Ordenar por</label>
+                    <select 
+                        id="sort-select"
+                        class="w-full px-3 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary"
+                        onchange="handleSort(this.value)"
+                    >
+                        <option value="name">Nombre A-Z</option>
+                        <option value="price-low">Precio: Menor a Mayor</option>
+                        <option value="price-high">Precio: Mayor a Menor</option>
+                        <option value="rating">Mejor Valorados</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section aria-labelledby="products-heading">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="products-heading" class="text-2xl font-bold text-foreground">Productos</h2>
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm text-muted-foreground">Vista:</span>
+                    <button 
+                        id="grid-view-btn"
+                        onclick="setView('grid')"
+                        class="p-2 rounded-lg bg-primary text-primary-foreground"
+                        aria-label="Vista en cuadrícula"
+                    >
+                        <i data-lucide="grid-3x3" class="h-4 w-4"></i>
+                    </button>
+                    <button 
+                        id="list-view-btn"
+                        onclick="setView('list')"
+                        class="p-2 rounded-lg bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-colors"
+                        aria-label="Vista en lista"
+                    >
+                        <i data-lucide="list" class="h-4 w-4"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Loading State -->
+            <div id="products-loading" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Skeleton loading para productos del catálogo -->
+                <div class="bg-card rounded-lg border border-border p-4 animate-pulse" aria-hidden="true">
+                    <div class="bg-muted h-48 rounded-lg mb-4"></div>
+                    <div class="bg-muted h-4 rounded mb-2"></div>
+                    <div class="bg-muted h-4 rounded w-2/3"></div>
+                </div>
+                <div class="bg-card rounded-lg border border-border p-4 animate-pulse" aria-hidden="true">
+                    <div class="bg-muted h-48 rounded-lg mb-4"></div>
+                    <div class="bg-muted h-4 rounded mb-2"></div>
+                    <div class="bg-muted h-4 rounded w-2/3"></div>
+                </div>
+                <div class="bg-card rounded-lg border border-border p-4 animate-pulse" aria-hidden="true">
+                    <div class="bg-muted h-48 rounded-lg mb-4"></div>
+                    <div class="bg-muted h-4 rounded mb-2"></div>
+                    <div class="bg-muted h-4 rounded w-2/3"></div>
+                </div>
+                <div class="bg-card rounded-lg border border-border p-4 animate-pulse" aria-hidden="true">
+                    <div class="bg-muted h-48 rounded-lg mb-4"></div>
+                    <div class="bg-muted h-4 rounded mb-2"></div>
+                    <div class="bg-muted h-4 rounded w-2/3"></div>
+                </div>
+            </div>
+            
+            <!-- Products Container -->
+            <div id="products-container" class="hidden">
+                <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" role="list">
+                    <!-- Los productos se cargarán dinámicamente -->
+                </div>
+                
+                <!-- No Results Message -->
+                <div id="no-results" class="hidden text-center py-12">
+                    <i data-lucide="search-x" class="h-16 w-16 text-muted-foreground mx-auto mb-4"></i>
+                    <h3 class="text-xl font-semibold text-foreground mb-2">No se encontraron productos</h3>
+                    <p class="text-muted-foreground">Intenta ajustar tus filtros de búsqueda</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        
+        // Variables globales
+        let allProducts = [];
+        let filteredProducts = [];
+        let categories = [];
+        let currentView = 'grid';
+        let currentSearch = '';
+        let currentCategory = '';
+        let currentSort = 'name';
+        
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+            loadAllProducts();
+        });
+        
+        // Cargar todos los productos
+        async function loadAllProducts() {
+            try {
+                const response = await fetch('https://dummyjson.com/products?limit=100');
+                const data = await response.json();
+                allProducts = data.products;
+                
+                // Extraer categorías únicas
+                categories = [...new Set(allProducts.map(product => product.category))];
+                populateCategoryFilter();
+                
+                // Aplicar filtros iniciales
+                applyFilters();
+                
+                // Ocultar loading y mostrar productos
+                document.getElementById('products-loading').classList.add('hidden');
+                document.getElementById('products-container').classList.remove('hidden');
+                
+            } catch (error) {
+                console.error('Error fetching products:', error);
+                document.getElementById('products-loading').innerHTML = '<p class="text-center text-muted-foreground col-span-full">Error al cargar productos</p>';
+            }
+        }
+        
+        // Poblar filtro de categorías
+        function populateCategoryFilter() {
+            const select = document.getElementById('category-filter');
+            categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+                select.appendChild(option);
+            });
+        }
+        
+        // Aplicar todos los filtros
+        function applyFilters() {
+            filteredProducts = allProducts.filter(product => {
+                // Filtro de búsqueda
+                const matchesSearch = currentSearch === '' || 
+                    product.title.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                    product.description.toLowerCase().includes(currentSearch.toLowerCase());
+                
+                // Filtro de categoría
+                const matchesCategory = currentCategory === '' || product.category === currentCategory;
+                
+                return matchesSearch && matchesCategory;
+            });
+            
+            // Aplicar ordenamiento
+            sortProducts();
+            
+            // Renderizar productos
+            renderProducts();
+        }
+        
+        // Ordenar productos
+        function sortProducts() {
+            switch (currentSort) {
+                case 'name':
+                    filteredProducts.sort((a, b) => a.title.localeCompare(b.title));
+                    break;
+                case 'price-low':
+                    filteredProducts.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filteredProducts.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating':
+                    filteredProducts.sort((a, b) => b.rating - a.rating);
+                    break;
+            }
+        }
+        
+        // Renderizar productos
+        function renderProducts() {
+            const container = document.getElementById('products-grid');
+            const noResults = document.getElementById('no-results');
+            
+            if (filteredProducts.length === 0) {
+                container.classList.add('hidden');
+                noResults.classList.remove('hidden');
+                return;
+            }
+            
+            container.classList.remove('hidden');
+            noResults.classList.add('hidden');
+            
+            // Actualizar clases del grid según la vista
+            if (currentView === 'grid') {
+                container.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6';
+            } else {
+                container.className = 'space-y-4';
+            }
+            
+            container.innerHTML = '';
+            
+            filteredProducts.forEach(product => {
+                const productElement = currentView === 'grid' ? 
+                    createProductCard(product) : 
+                    createProductListItem(product);
+                container.appendChild(productElement);
+            });
+            
+            // Actualizar iconos
+            lucide.createIcons();
+        }
+        
+        // Crear tarjeta de producto (vista grid)
+        function createProductCard(product) {
+            const article = document.createElement('article');
+            article.className = 'bg-card rounded-lg border border-border overflow-hidden hover:shadow-lg transition-all duration-300 hover:scale-105';
+            
+            const stars = generateStars(product.rating);
+            
+            article.innerHTML = `
+                <div class="aspect-square overflow-hidden">
+                    <img 
+                        src="${product.thumbnail}" 
+                        alt="${product.title}"
+                        class="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                        loading="lazy"
+                        onerror="this.src='/placeholder.svg?height=300&width=300'"
+                    >
+                </div>
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium text-primary bg-primary/10 px-2 py-1 rounded-full">
+                            ${product.category}
+                        </span>
+                        <div class="flex items-center text-sm text-muted-foreground">
+                            ${stars}
+                            <span class="ml-1">(${product.rating})</span>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-card-foreground mb-2 line-clamp-2">${product.title}</h3>
+                    <div class="flex items-center justify-between">
+                        <span class="text-2xl font-bold text-primary">$${product.price}</span>
+                        <button 
+                            onclick="viewProduct(${product.id})"
+                            class="bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors text-sm font-medium"
+                            aria-label="Ver detalles de ${product.title}"
+                        >
+                            Ver Detalles
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return article;
+        }
+        
+        // Crear item de producto (vista lista)
+        function createProductListItem(product) {
+            const article = document.createElement('article');
+            article.className = 'bg-card rounded-lg border border-border p-4 hover:shadow-lg transition-all duration-300';
+            
+            const stars = generateStars(product.rating);
+            
+            article.innerHTML = `
+                <div class="flex gap-4">
+                    <div class="w-24 h-24 flex-shrink-0 overflow-hidden rounded-lg">
+                        <img 
+                            src="${product.thumbnail}" 
+                            alt="${product.title}"
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                            onerror="this.src='/placeholder.svg?height=96&width=96'"
+                        >
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="text-xs font-medium text-primary bg-primary/10 px-2 py-1 rounded-full">
+                                        ${product.category}
+                                    </span>
+                                    <div class="flex items-center text-sm text-muted-foreground">
+                                        ${stars}
+                                        <span class="ml-1">(${product.rating})</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-semibold text-card-foreground mb-2">${product.title}</h3>
+                                <p class="text-sm text-muted-foreground line-clamp-2">${product.description}</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl font-bold text-primary mb-2">$${product.price}</div>
+                                <button 
+                                    onclick="viewProduct(${product.id})"
+                                    class="bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors text-sm font-medium"
+                                    aria-label="Ver detalles de ${product.title}"
+                                >
+                                    Ver Detalles
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            return article;
+        }
+        
+        // Generar estrellas de rating
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 !== 0;
+            let stars = '';
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i data-lucide="star" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>';
+            }
+            
+            if (hasHalfStar) {
+                stars += '<i data-lucide="star-half" class="h-4 w-4 fill-yellow-400 text-yellow-400"></i>';
+            }
+            
+            const emptyStars = 5 - Math.ceil(rating);
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i data-lucide="star" class="h-4 w-4 text-gray-300"></i>';
+            }
+            
+            return stars;
+        }
+        
+        // Manejar búsqueda
+        function handleSearch(value) {
+            currentSearch = value;
+            applyFilters();
+        }
+        
+        // Manejar filtro de categoría
+        function handleCategoryFilter(value) {
+            currentCategory = value;
+            applyFilters();
+        }
+        
+        // Manejar ordenamiento
+        function handleSort(value) {
+            currentSort = value;
+            applyFilters();
+        }
+        
+        // Cambiar vista
+        function setView(view) {
+            currentView = view;
+            
+            // Actualizar botones
+            const gridBtn = document.getElementById('grid-view-btn');
+            const listBtn = document.getElementById('list-view-btn');
+            
+            if (view === 'grid') {
+                gridBtn.className = 'p-2 rounded-lg bg-primary text-primary-foreground';
+                listBtn.className = 'p-2 rounded-lg bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-colors';
+            } else {
+                listBtn.className = 'p-2 rounded-lg bg-primary text-primary-foreground';
+                gridBtn.className = 'p-2 rounded-lg bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-colors';
+            }
+            
+            renderProducts();
+        }
+        
+        // Ver producto individual
+        function viewProduct(productId) {
+            window.location.href = `product.html?id=${productId}`;
+        }
+        
+        // Toggle menú móvil
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
